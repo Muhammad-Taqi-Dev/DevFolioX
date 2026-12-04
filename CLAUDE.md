@@ -47,6 +47,7 @@ components/
   SectionWrapper.tsx    <section> with id, top border, padding, page container, fade-in
   SectionHeader.tsx     label / title / intro / optional aside — every section uses it
   MotionProvider.tsx    MotionConfig reducedMotion="user"
+  ScreenCatalogue.tsx   case-study screen grid + <dialog> lightbox (arrow keys, Esc)
   sections/             Hero, About, Experience, Projects, Skills, Certifications,
                         Testimonials, Contact
 lib/
@@ -58,6 +59,7 @@ lib/
                         Navbar, Hero, Footer, Contact
   testimonials.ts       recommendations data
 public/                 profile photo, certificate PDFs, resume PDF, badge images (~35 MB)
+  work/<slug>/          screenshots and PDFs for each case study
 README.md               public-facing repo overview (keep in sync with layout/stack changes)
 ```
 
@@ -71,6 +73,7 @@ Most content is hard-coded **inside** the section components (arrays declared in
 | About bio, quote, traits, education, core stack, LeetCode/HackerRank + contests | `components/sections/About.tsx` |
 | Job history (+ optional `caseStudy` link) | `components/sections/Experience.tsx` (`experiences`) |
 | Projects / case studies | `lib/projects.ts` — `slug` is the URL (`/work/<slug>`); `company` shows on the card |
+| Case-study screens / documents | `screens` and `docs` on each project in `lib/projects.ts`; files in `public/work/<slug>/`. The first screen is the homepage card cover. Give each screen real `width`/`height`, a `caption` saying the decision behind it, and `fit: "contain"` for charts, diagrams and console output. Never show real personal data: use demo data |
 | Skills | `components/sections/Skills.tsx` (`skillCategories`) |
 | Certificates / workshops / LeetCode badges | `components/sections/Certifications.tsx` — PDF goes in `public/`, `href` is its `/`-rooted path. File names must not start with `.` (Next.js returns 500 for dotfiles) |
 | Recommendations | `lib/testimonials.ts` |

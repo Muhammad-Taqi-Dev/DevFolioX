@@ -1,4 +1,4 @@
-import { getProject, projects } from "@/lib/projects";
+import { getProject, projects, projectContext } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { ogSize, renderOgCard } from "@/lib/og";
 
@@ -18,7 +18,7 @@ export default async function CaseStudyOgImage({
   const { slug } = await params;
   const project = getProject(slug);
   return renderOgCard({
-    eyebrow: `Case study · ${project?.company ?? "Personal project"}`,
+    eyebrow: `Case study · ${project ? projectContext(project) : "Personal project"}`,
     title: project?.title ?? site.name,
     accentLine: project?.subtitle,
     body: project?.technologies.slice(0, 5).join(" · "),

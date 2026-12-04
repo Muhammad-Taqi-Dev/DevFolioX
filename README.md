@@ -50,11 +50,12 @@ app/
   sitemap.ts, robots.ts, opengraph-image.tsx, icon.tsx, not-found.tsx
 components/
   sections/              one component per homepage section
-  Navbar, Footer, SectionWrapper, SectionHeader
+  Navbar, Footer, SectionWrapper, SectionHeader, ScreenCatalogue
 lib/
   site.ts                name, links, email, resume path
   projects.ts            project and case-study content
   testimonials.ts        recommendations
+public/work/<slug>/      screenshots and documents for each case study
 ```
 
 Most content lives in `lib/` or at the top of each section component, so updating the site is usually a text edit. `CLAUDE.md` has the full guide: design tokens, copy guidelines and known issues.
