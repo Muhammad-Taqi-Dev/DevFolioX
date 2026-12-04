@@ -356,9 +356,64 @@ export const projects: Project[] = [
       "NSwag / OpenAPI",
       "Clean Architecture",
     ],
+    accessNote:
+      "Built at KoderLabs for a client, so the code is private. The screens are the real web app running against a mock API: every parent, child, instructor and class in them is made up.",
+    screens: [
+      {
+        src: "/work/tenxed/parent-home.png",
+        width: 1600,
+        height: 1025,
+        title: "Parent feed",
+        caption:
+          "Parents follow the classes instructors post, filtered by grade and interest. Parent, child and instructor each get their own view, decided by the JWT roles and permissions I set up in the API.",
+        alt: "TenXed parent home: a grid of class posts with cover, subject, grade, age range, instructor, likes and repost counts.",
+      },
+      {
+        src: "/work/tenxed/post-detail.png",
+        width: 1600,
+        height: 1025,
+        title: "A class",
+        caption:
+          "Where and when it runs, who teaches it, and Add to Board, which pins it to one of the parent's children.",
+        alt: "Class detail for 'Fractions with Pizza' with address, days, time, instructor, likes, reposts and an Add to Board button.",
+      },
+      {
+        src: "/work/tenxed/parent-children.png",
+        width: 1600,
+        height: 1025,
+        title: "Child profiles",
+        caption:
+          "A parent creates a profile for each child, who then signs in with a PIN. The OTP sign-up and PIN verification behind this were part of my auth work.",
+        alt: "Your Children Profiles page with two child cards showing age, grade, language and interests.",
+      },
+      {
+        src: "/work/tenxed/instructor-home.png",
+        width: 1600,
+        height: 1025,
+        title: "Instructor posts",
+        caption:
+          "Instructors manage their classes here. Notifications about new posts go out from queue-triggered Azure Functions, so the API never waits on email or push delivery.",
+        alt: "Instructor 'My Posts' page with the instructor's class cards and a Create Post button.",
+      },
+      {
+        src: "/work/tenxed/create-post.png",
+        width: 1600,
+        height: 1025,
+        title: "Creating a class",
+        caption: "Title, subject, grade, age range, days, times and media for a new class.",
+        alt: "Create Post form with title, subject, grade and age range fields.",
+      },
+      {
+        src: "/work/tenxed/child-home.png",
+        width: 1600,
+        height: 1025,
+        title: "The child's view",
+        caption: "Children sign in to a simpler app of their own: the classes and the ones they liked, with no settings or payments.",
+        alt: "Child home with All Posts and Liked Posts tabs and a grid of class cards.",
+      },
+    ],
     featured: true,
     isCompanyProject: true,
-    // live/github omitted — internal/proprietary codebase
   },
   {
     title: "TrackWise",
