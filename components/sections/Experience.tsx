@@ -12,9 +12,10 @@ const experiences = [
     period: "Sep 2026 – Present",
     location: "Karachi, Pakistan",
     achievements: [
-      "Customise and extend Oracle Banking Digital Experience (OBDX) modules for one of Pakistan's leading banks, so the product fits the bank's own business rules.",
-      "Write REST APIs and backend services in Java Spring Boot on Oracle Database that connect OBDX to core banking and third-party systems.",
-      "Debug and fix production issues on live banking systems, and ship releases through Jenkins CI/CD in Agile sprints with QA, product and the bank's team.",
+      "Customise and extend 4+ Oracle Banking Digital Experience (OBDX) modules for one of Pakistan's leading banks, so the product meets the bank's business and regulatory rules. I work with QA, product and the bank's own team.",
+      "Built 25 REST APIs in Java Spring Boot on Oracle Database that connect OBDX to core banking and third-party systems.",
+      "Handle production incidents on live banking channels most weeks, finding the root cause before the fix. One was a high-severity payment-reversal issue affecting customer transactions.",
+      "Building push notifications with deep links for the bank's fintech mobile app, so tapping a notification opens the right screen instead of leaving the customer to find it.",
     ],
     technologies: [
       "OBDX",
@@ -24,6 +25,8 @@ const experiences = [
       "REST APIs",
       "Redis",
       "Knockout.js",
+      "Push notifications",
+      "Deep linking",
       "Jenkins",
       "CI/CD",
     ],

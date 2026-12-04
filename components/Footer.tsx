@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-const LAST_UPDATED = "Nov 2026";
+const LAST_UPDATED = "Dec 2026";
 
 const Footer = () => {
   const year = new Date().getFullYear();

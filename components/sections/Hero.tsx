@@ -11,9 +11,10 @@ const metrics = [
 
 // "Now" note: update when your work changes (also bump Footer LAST_UPDATED).
 const now = {
-  updated: "Nov 2026",
+  updated: "Dec 2026",
   items: [
-    "Building OBDX features in Java Spring Boot for a bank's digital channels at Techlogix.",
+    "Building OBDX features and push notifications with deep links for a bank's digital channels at Techlogix.",
+    "Getting Ambaar, my inventory and invoicing app for wholesalers, ready for its first clients.",
     "Keeping TrackWise, my final-year project, running for its beta users.",
   ],
 };

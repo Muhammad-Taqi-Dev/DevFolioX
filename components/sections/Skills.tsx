@@ -18,6 +18,16 @@ const skillCategories = [
       "Flask",
       "FastAPI",
       "Next.js / React",
+      "Hono",
+    ],
+  },
+  {
+    title: "Banking & Fintech",
+    skills: [
+      "Oracle Banking Digital Experience (OBDX)",
+      "Core banking integration",
+      "Push notifications",
+      "Deep linking",
     ],
   },
   {
@@ -40,6 +50,7 @@ const skillCategories = [
     title: "Cloud & DevOps",
     skills: [
       "AWS S3",
+      "Cloudflare Workers",
       "Azure Functions",
       "Azure Queue Storage",
       "SignalR",
