@@ -80,11 +80,11 @@ export const projects: Project[] = [
     role: "Solo: product, design and engineering",
     period: "Nov 2026 – Present",
     description:
-      "A multi-tenant SaaS for distributors who buy and sell by the carton and the piece, sell on credit, and run their business from Android phones. I designed and built all of it, and it's live with a demo business I use to pitch to clients.",
+      "A multi-tenant SaaS for distributors who buy and sell by the carton and the piece, sell on credit, and run their business from Android phones. I designed and built all of it. It's live with a demo business I use to pitch to clients, with published plans from a free Starter tier up.",
     features: [
       "Problem: Small wholesalers in Pakistan track stock and customer credit (udhaar) on paper or in spreadsheets. My earlier Flask prototype for the same problem had a stock counter that drifted on every edit, money stored as floats, and SQL built from f-strings.",
-      "What I did: Rebuilt it in TypeScript end to end: React + Vite on the front, a Hono API on Cloudflare Workers, and Postgres on Neon through Drizzle. Stock is an append-only ledger, so stock on hand is a sum and voiding an invoice writes reversing entries instead of editing history. Money is stored in integer paisa, quantities in integer pieces shown as cartons + pieces, and every query is scoped to the tenant. Invoices go draft → posted → void, warn before stock goes negative or a customer passes their credit limit, and print or share on WhatsApp. The whole UI works in English and in right-to-left Urdu.",
-      "Result: It runs on Cloudflare's and Neon's free plans, so it costs nothing until clients pay. Every pull request runs typecheck, tests, a migration drift check and a bundle-size check; every deploy is smoke-tested and rolled back automatically if the page fails to load. A 28-check end-to-end script covers the invoice flow, and the API has OpenAPI docs.",
+      "What I did: Rebuilt it in TypeScript end to end: React + Vite on the front, a Hono API on Cloudflare Workers, and Postgres on Neon through Drizzle. Stock is an append-only ledger, so stock on hand is a sum and voiding an invoice writes reversing entries instead of editing history. Money is stored in integer paisa, quantities in integer pieces shown as cartons + pieces, and every query is scoped to the tenant. Invoices go draft → posted → cancelled, warn before stock goes negative or a customer passes their credit limit, and print or share on WhatsApp. Payments link to bills, wrong ones are cancelled with a reason rather than deleted, and each customer and supplier has a statement with a running balance computed in SQL. Every list is paged and filtered on the server with its state in the URL. On phones it installs as a PWA with a floating bottom tab bar and searchable pickers. The whole UI works in English, right-to-left Urdu and Roman Urdu.",
+      "Result: It runs on Cloudflare's and Neon's free plans, so it costs nothing until clients pay. Changes go through a dev → staging → main → production flow: every pull request runs typecheck, tests, a migration drift check, a migration safety check and a bundle-size check, and staging must pass end-to-end suites (tenant isolation, invoices, payments, lists, rate limits; 130+ checks) before a release reaches production. Sign-in and API writes are rate limited, plan limits are enforced in the API, and every migration ships with a tested rollback.",
     ],
     technologies: [
       "TypeScript",
@@ -100,7 +100,8 @@ export const projects: Project[] = [
       "Zod",
       "GitHub Actions",
       "OpenAPI",
-      "i18n (English / Urdu)",
+      "PWA",
+      "i18n (English / Urdu / Roman Urdu)",
     ],
     live: "https://ambaar.ambaar-api.workers.dev",
     accessNote:
@@ -139,8 +140,8 @@ export const projects: Project[] = [
         height: 1025,
         title: "Products",
         caption:
-          "Searchable, sortable tables instead of cards, because owners scan long lists. Stock here is a sum over the movement ledger, never a stored counter.",
-        alt: "Products table listing items with brand, SKU, supplier, stock in cartons and pieces, cost and price per carton.",
+          "Searchable, paged tables with filters (supplier, low stock, out of stock) instead of cards, because owners scan long lists. Stock here is a sum over the movement ledger, never a stored counter.",
+        alt: "Products table with search, a supplier filter and stock chips, listing items with brand, SKU, supplier, stock in cartons and pieces, and price per carton.",
       },
       {
         src: "/work/ambaar/products-urdu.png",
@@ -148,8 +149,17 @@ export const projects: Project[] = [
         height: 1025,
         title: "Urdu, right to left",
         caption:
-          "Every string ships in English and Urdu, and the build fails if a translation is missing. The layout uses logical CSS properties, so the whole app mirrors cleanly.",
+          "Every string ships in English, Urdu and Roman Urdu, and the build fails if a translation is missing. The Urdu is everyday shop Urdu from a glossary, not textbook Urdu, and logical CSS properties mirror the whole layout.",
         alt: "The same products screen in Urdu with a right-to-left layout and the sidebar on the right.",
+      },
+      {
+        src: "/work/ambaar/statement.png",
+        width: 1600,
+        height: 1025,
+        title: "Customer statement",
+        caption:
+          "Udhaar, settled. Every posted bill and payment with a running balance computed in SQL, shared on WhatsApp or printed for the customer. A wrong payment is cancelled with a reason, never deleted.",
+        alt: "Statement for a demo customer listing bills and a JazzCash payment with sale, received and running balance columns, and Record payment, Print and WhatsApp buttons.",
       },
       {
         src: "/work/ambaar/dashboard.png",
@@ -166,8 +176,8 @@ export const projects: Project[] = [
         height: 1688,
         title: "On a phone",
         caption:
-          "Most owners run the business from an Android phone, so the layout is phone-first: the sidebar becomes scrollable tabs.",
-        alt: "Ambaar dashboard on a phone screen with stacked stat cards and scrollable navigation tabs.",
+          "Most owners run the business from an Android phone, so it installs as a PWA with a floating bottom tab bar (Home, Sales, Products, Customers, More). Shown here in Urdu, mirrored right to left.",
+        alt: "Ambaar dashboard in Urdu on a phone screen with stacked stat cards and a floating bottom tab bar.",
         device: "mobile",
       },
     ],
@@ -175,7 +185,7 @@ export const projects: Project[] = [
       {
         label: "User guide",
         href: "/work/ambaar/Ambaar-User-Guide.pdf",
-        meta: "PDF · 0.9 MB",
+        meta: "PDF · 1.1 MB",
         description:
           "The guide that ships with the app (also under Help), with step-by-step screens.",
       },
